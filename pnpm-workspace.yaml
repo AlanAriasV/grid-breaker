@@ -1,7 +1,7 @@
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
-
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - electron-to-chromium
+
+allowBuilds:
+  sharp: true
+  unrs-resolver: true
