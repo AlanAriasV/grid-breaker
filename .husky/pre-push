@@ -1,1 +1,3 @@
-pnpm test && pnpm build && pnpm exec playwright test
+export CI=true
+
+pnpm test && pnpm build && pnpm exec playwright test --reporter=list
