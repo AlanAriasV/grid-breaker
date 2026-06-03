@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { PiFlagPennantFill } from 'react-icons/pi';
 
-import { joinPath } from '@/utils';
+import { joinPaths } from '@/utils';
 
 interface MinesweeperCardProps {
 	lang: string;
@@ -11,7 +11,7 @@ interface MinesweeperCardProps {
 export const MinesweeperCard = ({ lang }: MinesweeperCardProps) => {
 	return (
 		<Link
-			href={joinPath(lang, 'minesweeper')}
+			href={joinPaths(lang, 'minesweeper')}
 			className="flex-1 flex flex-col p-6 rounded-xl bg-zinc-900/30 border border-zinc-800/80 backdrop-blur-md transition-all duration-500 hover:scale-[1.02] hover:border-amber-500/40 hover:shadow-[0_0_30px_rgba(245,158,11,0.15)]"
 		>
 			{/* Mockup Screen (Minesweeper Cell) */}

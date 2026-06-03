@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { cn, joinPath } from '@/utils';
+import { cn, joinPaths } from '@/utils';
 
 const navButtons: {
 	id: string;
@@ -30,6 +30,7 @@ const navButtons: {
 export default function AppBar() {
 	const [_, lang, ...pathnames] = usePathname().split('/');
 
+	const isHome = pathnames.length === 0;
 	const isSudokuPage = pathnames.includes('sudoku');
 	const isMinesweeperPage = pathnames.includes('minesweeper');
 
@@ -44,10 +45,8 @@ export default function AppBar() {
 	return (
 		<header
 			className={cn(
-				'absolute top-0 left-0 right-0 flex items-center bg-[#0A0A0A] h-16 shadow-[0_0_20px_rgba(0,212,255,0.1)] transition-[top]',
-				{
-					'-top-16': pathnames.length === 0
-				}
+				'absolute top-0 left-0 right-0 flex items-center bg-[#0A0A0A] h-16 shadow-[0_0_20px_rgba(0,212,255,0.1)] transition-[top_visibility]',
+				isHome && '-top-16 invisible'
 			)}
 		>
 			{/* Logo */}
@@ -61,7 +60,7 @@ export default function AppBar() {
 					{visibleButtons.map(({ id, href, label }) => (
 						<li key={id}>
 							<Link
-								href={joinPath(lang, href)}
+								href={joinPaths(lang, href)}
 								className={cn(
 									'relative transition-colors pb-1',
 									'after:bg-[#00d4ff] after:absolute after:bottom-0 after:left-0 after:w-full after:h-px after:transition-transform after:scale-x-0 after:origin-center',
