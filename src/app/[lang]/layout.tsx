@@ -30,7 +30,7 @@ export default function RootLayout({
 }>) {
 	return (
 		<html className={`${geist.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}>
-			<body className="relative min-h-full flex flex-col">
+			<body className="min-h-full flex flex-col grid-pattern items-center">
 				<AppBar />
 				{children}
 			</body>

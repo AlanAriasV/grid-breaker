@@ -11,6 +11,19 @@
 	--font-space-grotesk: var(--font-space-grotesk);
 	--font-geist: var(--font-geist);
 	--font-jetbrains-mono: var(--font-jetbrains-mono);
+
+	--animate-fade-in: fade-in 250ms ease-in-out;
+
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
 }
 
 @media (prefers-color-scheme: dark) {

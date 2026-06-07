@@ -25,7 +25,7 @@ describe('AppBar component', () => {
 
 		const header: HTMLElement = screen.getByRole('banner');
 
-		expect(header.classList.contains('-top-16')).toBeTruthy();
+		expect(header.classList.contains('-translate-y-16')).toBeTruthy();
 	});
 
 	it('should render correctly on Sudoku page, showing other games but hiding its own link', () => {
@@ -33,7 +33,7 @@ describe('AppBar component', () => {
 		render(<AppBar />);
 
 		const header: HTMLElement = screen.getByRole('banner');
-		expect(header.classList.contains('-top-16')).toBeFalsy();
+		expect(header.classList.contains('-translate-y-16')).toBeFalsy();
 
 		const sudokuLink: HTMLElement | null = screen.queryByRole('link', { name: /go to sudoku/i });
 		expect(sudokuLink).toBeNull();

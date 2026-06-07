@@ -35,9 +35,9 @@ export default function AppBar() {
 	const isMinesweeperPage = pathnames.includes('minesweeper');
 
 	const visibleButtons = navButtons.filter(({ id }) => {
-		if (id === 'sudoku' && isSudokuPage) return false;
+		if (id === 'sudoku' && (isSudokuPage || isHome)) return false;
 
-		if (id === 'minesweeper' && isMinesweeperPage) return false;
+		if (id === 'minesweeper' && (isMinesweeperPage || isHome)) return false;
 
 		return true;
 	});
@@ -45,8 +45,8 @@ export default function AppBar() {
 	return (
 		<header
 			className={cn(
-				'absolute top-0 left-0 right-0 flex items-center bg-[#0A0A0A] h-16 shadow-[0_0_20px_rgba(0,212,255,0.1)] transition-[top_visibility]',
-				isHome && '-top-16 invisible'
+				'sticky top-0 z-50 flex w-full items-center bg-[#0A0A0A] h-16 shadow-[0_0_20px_rgba(0,212,255,0.1)] transition-[translate_visibility]',
+				isHome && '-translate-y-16 invisible'
 			)}
 		>
 			{/* Logo */}

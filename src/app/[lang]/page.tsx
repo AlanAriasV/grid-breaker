@@ -9,7 +9,7 @@ export default async function Page({ params }: PageProps) {
 	const { lang } = await params;
 
 	return (
-		<main className="flex-1 flex flex-col items-center justify-center p-10 gap-y-16 grid-pattern">
+		<main className="flex-1 flex flex-col items-center justify-center p-10 gap-y-16">
 			{/* Title & Subtitle Section */}
 			<section className="flex flex-col items-center gap-y-4 font-bold text-center uppercase">
 				<h1 className="font-space-grotesk text-6xl md:text-9xl text-[#00d4ff] drop-shadow-[0_0_10px_#00d4ff] tracking-widest">
