@@ -1,0 +1,43 @@
+{
+	"card": {
+		"title": "Sudoku",
+		"description": "Desafía tu cerebro con razonamiento deductivo y completa la cuadrícula usando pura lógica"
+	},
+	"newGame": {
+		"title": "Nuevo Juego",
+		"subtitle": "Personaliza tu experiencia de <gameName>Sudoku</gameName>",
+		"gameModes": {
+			"title": "Modo de Juego",
+			"description": "Elige tu forma de jugar",
+			"classic": {
+				"title": "Clásico",
+				"description": "Cuadrícula tradicional de 9x9"
+			},
+			"killer": {
+				"title": "Killer",
+				"description": "Tablero de 9x9 con jaulas de sumas"
+			}
+		},
+		"difficulties": {
+			"title": "Dificultad",
+			"description": "Selecciona el nivel de complejidad",
+			"easy": {
+				"title": "Fácil",
+				"description": "Perfecto para aprender las bases"
+			},
+			"medium": {
+				"title": "Medio",
+				"description": "Un test de lógica para jugadores habituales"
+			},
+			"hard": {
+				"title": "Difícil",
+				"description": "Para expertos en busca de un reto real"
+			},
+			"expert": {
+				"title": "Experto",
+				"description": "Diseñado para verdaderos maestros"
+			}
+		},
+		"startGame": "Comenzar juego"
+	}
+}

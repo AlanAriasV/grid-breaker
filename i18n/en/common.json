@@ -1,0 +1,10 @@
+{
+	"title": "Grid Breaker",
+	"appBar": {
+		"nav": {
+			"sudoku": "Play Sudoku",
+			"minesweeper": "Play Minesweeper",
+			"leaderboard": "Leaderboard"
+		}
+	}
+}

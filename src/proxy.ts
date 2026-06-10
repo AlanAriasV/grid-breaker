@@ -1,32 +1,11 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import createMiddleware from 'next-intl/middleware';
+import { routing } from '@/i18n';
 
-const locales = ["en", "es"];
-const defaultLocale = "en";
-
-function getLocale(request: NextRequest) {
-  const acceptLanguage = request.headers.get("accept-language");
-
-  if (acceptLanguage?.startsWith("es")) return "es";
-
-  return defaultLocale;
-}
-
-export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-
-  const pathnameHasLocale = locales.some(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
-  );
-
-  if (pathnameHasLocale) return;
-
-  const locale = getLocale(request);
-  request.nextUrl.pathname = `/${locale}${pathname}`;
-
-  return NextResponse.redirect(request.nextUrl);
-}
+export default createMiddleware(routing);
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\.svg).*)"],
+	// Match all pathnames except for
+	// - … if they start with `/api`, `/trpc`, `/_next` or `/_vercel`
+	// - … the ones containing a dot (e.g. `favicon.ico`)
+	matcher: '/((?!api|trpc|_next|_vercel|.*\\..*).*)'
 };

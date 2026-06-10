@@ -1,0 +1,43 @@
+{
+	"card": {
+		"title": "Sudoku",
+		"description": "Challenge your brain with deductive reasoning and complete the grid using pure logic"
+	},
+	"newGame": {
+		"title": "New Game",
+		"subtitle": "Personalize your <gameName>Sudoku</gameName> experience",
+		"gameModes": {
+			"title": "Game Mode",
+			"description": "Choose your way to play",
+			"classic": {
+				"title": "Classic",
+				"description": "Traditional 9x9 logic grid"
+			},
+			"killer": {
+				"title": "Killer",
+				"description": "9x9 grid with sum-constrained cages"
+			}
+		},
+		"difficulties": {
+			"title": "Difficulty",
+			"description": "Select the level of complexity",
+			"easy": {
+				"title": "Easy",
+				"description": "Perfect for learning the basics"
+			},
+			"medium": {
+				"title": "Medium",
+				"description": "A solid logical test for regular players"
+			},
+			"hard": {
+				"title": "Hard",
+				"description": "For experienced players seeking a real challenge"
+			},
+			"expert": {
+				"title": "Expert",
+				"description": "Designed for true Sudoku masters"
+			}
+		},
+		"startGame": "Start game"
+	}
+}
