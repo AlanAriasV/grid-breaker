@@ -33,4 +33,19 @@ describe('joinPaths() path-building utility', () => {
 		const path: Route<string> = joinPaths('', '');
 		expect(path).toBe('/');
 	});
+
+	it('should append search parameters at the very end of the joined path', () => {
+		const path = joinPaths('sudoku', { pathname: 'classic', searchParams: { difficulty: 'easy' } });
+		expect(path).toBe('/sudoku/classic?difficulty=easy');
+	});
+
+	it('should handle search parameters in the middle of segments safely', () => {
+		const path = joinPaths('sudoku', { pathname: 'classic', searchParams: { difficulty: 'easy' } }, 'play');
+		expect(path).toBe('/sudoku/classic/play?difficulty=easy');
+	});
+
+	it('should allow providing search parameters without a pathname', () => {
+		const path = joinPaths('sudoku', 'classic', { searchParams: { difficulty: 'easy', mode: 'normal' } });
+		expect(path).toBe('/sudoku/classic?difficulty=easy&mode=normal');
+	});
 });

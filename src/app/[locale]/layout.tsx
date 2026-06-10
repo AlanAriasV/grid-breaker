@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
+
 import { Geist, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
-import './globals.css';
+import { NextIntlClientProvider } from 'next-intl';
+
 import AppBar from '@/components/app-bar';
+import { routing } from '@/i18n';
+import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
 	variable: '--font-space-grotesk',
@@ -23,16 +27,21 @@ export const metadata: Metadata = {
 	description: 'Play Grid Breaker'
 };
 
-export default function RootLayout({
-	children
-}: Readonly<{
-	children: React.ReactNode;
-}>) {
+export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
+
+export default async function RootLayout({ children, params }: LayoutProps<'/[locale]'>) {
+	const { locale } = await params;
+
 	return (
-		<html className={`${geist.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}>
+		<html
+			lang={locale}
+			className={`${geist.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+		>
 			<body className="min-h-full flex flex-col grid-pattern items-center">
-				<AppBar />
-				{children}
+				<NextIntlClientProvider>
+					<AppBar />
+					{children}
+				</NextIntlClientProvider>
 			</body>
 		</html>
 	);

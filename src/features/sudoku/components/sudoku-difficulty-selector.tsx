@@ -1,10 +1,8 @@
-'use client';
-
-import Link from 'next/link';
-
+import { getTranslations } from 'next-intl/server';
 import { IoChevronForwardSharp, IoHeart, IoBulb, IoPencil } from 'react-icons/io5';
 
 import type { SudokuDifficulty } from '@/features/sudoku';
+import { Link } from '@/i18n';
 import { cn, joinSearchParams } from '@/utils';
 
 type DifficultyTheme = {
@@ -48,8 +46,6 @@ const difficultyThemes: { [key in SudokuDifficulty]: DifficultyTheme } = {
 
 interface SudokuDifficultyOption {
 	id: SudokuDifficulty;
-	label: string;
-	description: string;
 	lives: number;
 	hints: number;
 	notes: boolean;
@@ -58,32 +54,24 @@ interface SudokuDifficultyOption {
 const difficulties: SudokuDifficultyOption[] = [
 	{
 		id: 'easy',
-		label: 'Easy',
-		description: 'Perfect for beginners',
 		lives: 5,
 		hints: 3,
 		notes: true
 	},
 	{
 		id: 'medium',
-		label: 'Medium',
-		description: 'A good challenge for most players',
 		lives: 3,
 		hints: 2,
 		notes: true
 	},
 	{
 		id: 'hard',
-		label: 'Hard',
-		description: 'For experienced players',
 		lives: 1,
 		hints: 1,
 		notes: true
 	},
 	{
 		id: 'expert',
-		label: 'Expert',
-		description: 'For true Sudoku masters',
 		lives: 0,
 		hints: 0,
 		notes: false
@@ -94,7 +82,9 @@ interface SudokuDifficultySelectorProps {
 	currentParams: Record<string, string | string[] | undefined>;
 }
 
-export const SudokuDifficultySelector = ({ currentParams }: SudokuDifficultySelectorProps) => {
+export async function SudokuDifficultySelector({ currentParams }: SudokuDifficultySelectorProps) {
+	const t = await getTranslations('sudoku.newGame.difficulties');
+
 	const activeDifficulty = currentParams['difficulty'] as string | undefined;
 
 	return (
@@ -103,14 +93,14 @@ export const SudokuDifficultySelector = ({ currentParams }: SudokuDifficultySele
 			<section className="flex max-md:flex-col mb-2 gap-2 font-jetbrains-mono">
 				<div className="flex flex-1 gap-4 items-center">
 					<IoChevronForwardSharp className="text-[#a8e8ff]" />
-					<span className="text-lg uppercase">Difficulty</span>
+					<span className="text-lg uppercase">{t('title')}</span>
 				</div>
-				<span className="text-zinc-400/80">Select the level of complexity</span>
+				<span className="text-zinc-400/80">{t('description')}</span>
 			</section>
 
 			{/* Buttons Grid */}
 			<section className="grid grid-cols-2 md:grid-cols-4 gap-4 font-jetbrains-mono">
-				{difficulties.map(({ id, label, description, hints, lives, notes }) => {
+				{difficulties.map(({ id, hints, lives, notes }) => {
 					const isActive: boolean = activeDifficulty === id;
 
 					const theme = difficultyThemes[id];
@@ -120,7 +110,7 @@ export const SudokuDifficultySelector = ({ currentParams }: SudokuDifficultySele
 							href={`?${joinSearchParams(currentParams, { difficulty: id })}`}
 							key={id}
 							className={cn(
-								'relative overflow-hidden flex flex-col text-left p-6 rounded-lg bg-zinc-950/20 border border-zinc-800/80 backdrop-blur-md transition-all hover:scale-[1.02] cursor-pointer',
+								'relative overflow-hidden flex flex-col text-left p-4 rounded-lg bg-zinc-950/20 border border-zinc-800/80 backdrop-blur-md transition-all hover:scale-[1.02] cursor-pointer',
 								theme.hover,
 								isActive ? theme.active : 'border-zinc-800/80'
 							)}
@@ -136,11 +126,11 @@ export const SudokuDifficultySelector = ({ currentParams }: SudokuDifficultySele
 
 							{/* Difficulty title */}
 							<span className={cn('text-lg font-bold tracking-wider mb-1', isActive ? theme.color : 'text-zinc-200')}>
-								{label}
+								{t(`${id}.title`)}
 							</span>
 
 							{/* Description */}
-							<span className="text-xs text-zinc-500 mb-6 leading-relaxed">{description}</span>
+							<span className="text-xs text-zinc-500 mb-4 leading-relaxed">{t(`${id}.description`)}</span>
 
 							{/* Game parameters row */}
 							<div className="flex flex-col gap-2 mt-auto w-full">
@@ -196,4 +186,4 @@ export const SudokuDifficultySelector = ({ currentParams }: SudokuDifficultySele
 			</section>
 		</div>
 	);
-};
+}

@@ -1,43 +1,41 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
-import { cn, joinPaths } from '@/utils';
+import { Link, usePathname } from '@/i18n';
+import { cn } from '@/utils';
 
 const navButtons: {
-	id: string;
+	key: string;
 	href: string;
-	label: string;
 }[] = [
 	{
-		id: 'minesweeper',
-		href: '/minesweeper',
-		label: 'Go to Minesweeper'
+		key: 'minesweeper',
+		href: '/minesweeper'
 	},
 	{
-		id: 'sudoku',
-		href: '/sudoku',
-		label: 'Go to Sudoku'
+		key: 'sudoku',
+		href: '/sudoku'
 	},
 	{
-		id: 'leaderboard',
-		href: '/leaderboard',
-		label: 'Leaderboard'
+		key: 'leaderboard',
+		href: '/leaderboard'
 	}
 ];
 
 export default function AppBar() {
-	const [_, lang, ...pathnames] = usePathname().split('/');
+	const pathname = usePathname();
 
-	const isHome = pathnames.length === 0;
-	const isSudokuPage = pathnames.includes('sudoku');
-	const isMinesweeperPage = pathnames.includes('minesweeper');
+	const t = useTranslations('common');
 
-	const visibleButtons = navButtons.filter(({ id }) => {
-		if (id === 'sudoku' && (isSudokuPage || isHome)) return false;
+	const isHome = pathname === '/';
+	const isSudokuPage = pathname.includes('sudoku');
+	const isMinesweeperPage = pathname.includes('minesweeper');
 
-		if (id === 'minesweeper' && (isMinesweeperPage || isHome)) return false;
+	const visibleButtons = navButtons.filter(({ key }) => {
+		if (key === 'sudoku' && (isSudokuPage || isHome)) return false;
+
+		if (key === 'minesweeper' && (isMinesweeperPage || isHome)) return false;
 
 		return true;
 	});
@@ -51,23 +49,23 @@ export default function AppBar() {
 		>
 			{/* Logo */}
 			<span className="flex-1 text-center uppercase font-space-grotesk font-bold text-[#00d4ff] text-xl tracking-wider">
-				<Link href={`/${lang}`}>Grid Breaker</Link>
+				<Link href="/">{t('title')}</Link>
 			</span>
 
 			{/* Nav Buttons */}
 			<nav className="flex-6">
-				<ul className="flex justify-center gap-4 tracking-wider uppercase font-bold font-jetbrains-mono">
-					{visibleButtons.map(({ id, href, label }) => (
-						<li key={id}>
+				<ul className="flex justify-center gap-7 tracking-wider uppercase font-bold font-jetbrains-mono">
+					{visibleButtons.map(({ key, href }) => (
+						<li key={key}>
 							<Link
-								href={joinPaths(lang, href)}
+								href={href}
 								className={cn(
 									'relative transition-colors pb-1',
 									'after:bg-[#00d4ff] after:absolute after:bottom-0 after:left-0 after:w-full after:h-px after:transition-transform after:scale-x-0 after:origin-center',
 									'hover:text-[#00d4ff] hover:after:scale-x-100'
 								)}
 							>
-								{label}
+								{t(`appBar.nav.${key}`)}
 							</Link>
 						</li>
 					))}
