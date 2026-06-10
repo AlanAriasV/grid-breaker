@@ -1,23 +1,17 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { usePathname } from '@/i18n';
 import AppBar from './app-bar';
-
-let mockPathname = '/en';
-
-vi.mock('next/navigation', () => ({
-	usePathname: () => mockPathname
-}));
 
 describe('AppBar component', () => {
 	it('should render the brand logo correctly with the current locale link', () => {
-		mockPathname = '/es';
 		render(<AppBar />);
 
 		const logoLink: HTMLElement = screen.getByRole('link', { name: /grid breaker/i });
 
 		expect(logoLink).not.toBeNull();
-		expect(logoLink.getAttribute('href')).toBe('/es');
+		expect(logoLink.getAttribute('href')).toBe('/');
 	});
 
 	it('should hide the header on the home landing page (empty sub-paths)', () => {
@@ -25,37 +19,54 @@ describe('AppBar component', () => {
 
 		const header: HTMLElement = screen.getByRole('banner');
 
-		expect(header.classList.contains('-translate-y-16')).toBeTruthy();
+		expect(header.classList).toContain('-translate-y-16');
 	});
 
 	it('should render correctly on Sudoku page, showing other games but hiding its own link', () => {
-		mockPathname = '/en/sudoku';
+		vi.mocked(usePathname).mockReturnValue('/sudoku');
 		render(<AppBar />);
 
 		const header: HTMLElement = screen.getByRole('banner');
-		expect(header.classList.contains('-translate-y-16')).toBeFalsy();
 
-		const sudokuLink: HTMLElement | null = screen.queryByRole('link', { name: /go to sudoku/i });
+		expect(header.classList).not.toContain('-translate-y-16');
+
+		const sudokuLink: HTMLElement | null = screen.queryByRole('link', { name: /play sudoku/i });
 		expect(sudokuLink).toBeNull();
 
-		const minesweeperLink: HTMLElement | null = screen.queryByRole('link', { name: /go to minesweeper/i });
+		const minesweeperLink: HTMLElement | null = screen.queryByRole('link', { name: /play minesweeper/i });
 		expect(minesweeperLink).not.toBeNull();
 	});
 
 	it('should render correctly on Minesweeper page, showing other games but hiding its own link', () => {
-		mockPathname = '/en/minesweeper';
+		vi.mocked(usePathname).mockReturnValue('/minesweeper');
 		render(<AppBar />);
 
 		const header: HTMLElement = screen.getByRole('banner');
-		expect(header.classList.contains('-top-16')).toBeFalsy();
+		expect(header.classList).not.toContain('-top-16');
 
-		const minesweeperLink: HTMLElement | null = screen.queryByRole('link', { name: /go to minesweeper/i });
+		const minesweeperLink: HTMLElement | null = screen.queryByRole('link', { name: /play minesweeper/i });
 		expect(minesweeperLink).toBeNull();
 
-		const sudokuLink: HTMLElement | null = screen.queryByRole('link', { name: /go to sudoku/i });
+		const sudokuLink: HTMLElement | null = screen.queryByRole('link', { name: /play sudoku/i });
 		expect(sudokuLink).not.toBeNull();
 	});
 
-	// TODO: Add tests for leaderboard page
+	it('should render correctly on Leaderboard page, showing all game links and the leaderboard link itself', () => {
+		vi.mocked(usePathname).mockReturnValue('/leaderboard');
+		render(<AppBar />);
+
+		const header: HTMLElement = screen.getByRole('banner');
+		expect(header.classList).not.toContain('-translate-y-16');
+
+		const sudokuLink = screen.queryByRole('link', { name: /play sudoku/i });
+		expect(sudokuLink).not.toBeNull();
+
+		const minesweeperLink = screen.queryByRole('link', { name: /play minesweeper/i });
+		expect(minesweeperLink).not.toBeNull();
+
+		const leaderboardLink = screen.queryByRole('link', { name: /leaderboard/i });
+		expect(leaderboardLink).not.toBeNull();
+	});
+
 	// TODO: Add tests for user menu
 });

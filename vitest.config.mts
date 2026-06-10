@@ -9,6 +9,12 @@ export default defineConfig({
 	test: {
 		environment: 'jsdom',
 		globals: true,
-		exclude: [...configDefaults.exclude, 'e2e/**']
+		exclude: [...configDefaults.exclude, 'e2e/**'],
+		setupFiles: ['./vitest.setup.tsx'],
+		server: {
+			deps: {
+				inline: ['next-intl']
+			}
+		}
 	}
 });
